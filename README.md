@@ -6,6 +6,12 @@ Bubo Reader is a hyper-minimalist feed reader (RSS, Atom, JSON) you can deploy o
 
 It is named after this [silly robot owl](https://www.youtube.com/watch?v=MYSeCfo9-NI) from Clash of the Titans (1981).
 
+> **A new direction for Bubo.** I've taken the name somewhere new: [Bubo Reader](https://buboreader.com) is a feed reader you use in your terminal, over SSH (`ssh buboreader.com`). It's a hosted service and invite-only for now. If you'd like an invite and don't have a code, [reach out to me](https://george.mand.is/contact).
+>
+> There's also [Bubo Reader CE](https://github.com/georgemandis/buboreader-ce), an open-source edition of the terminal reader that you run yourself.
+>
+> The original, static-page Bubo in this repository still works as described below.
+
 You can read more about this project on my blog:
 
 - [Introducing Bubo RSS: An Absurdly Minimalist RSS Feed Reader](https://george.mand.is/2019/11/introducing-bubo-rss-an-absurdly-minimalist-rss-feed-reader/).
