@@ -9,6 +9,7 @@
 import { Response } from "node-fetch";
 import { readFile } from "fs/promises";
 import { FeedItem, JSONValue } from "./@types/bubo";
+import { safeLink } from "./safe-link.js";
 
 export const getLink = (obj: FeedItem): string => {
   const link_values: string[] = ["link", "url", "guid", "home_page_url"];
@@ -16,7 +17,7 @@ export const getLink = (obj: FeedItem): string => {
   const link_property: string | undefined = link_values.find(link_value =>
     keys.includes(link_value)
   );
-  return link_property ? (obj[link_property] as string) : "";
+  return link_property ? safeLink(obj[link_property]) : "";
 };
 
 // fallback to URL for the title if not present
