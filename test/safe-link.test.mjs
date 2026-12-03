@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import nunjucks from "nunjucks";
 import { safeLink } from "../src/safe-link.ts";
 
+const base = "https://example.com/rss.xml";
+
 const template = readFileSync(
   new URL("../config/template.html", import.meta.url),
   "utf8"
@@ -47,14 +49,14 @@ test("safeLink drops scriptable and odd schemes before render", () => {
     "data:text/html,<script>alert(1)</script>",
     "vbscript:msgbox(1)"
   ]) {
-    assert.equal(safeLink(bad), "", bad);
-    assert.doesNotMatch(page(safeLink(bad)), /href="(?:javascript|data|vbscript):/i);
+    assert.equal(safeLink(bad, base), "", bad);
+    assert.doesNotMatch(page(safeLink(bad, base)), /href="(?:javascript|data|vbscript):/i);
   }
 });
 
-test("safeLink keeps ordinary http(s) and relative links", () => {
-  assert.equal(safeLink("https://example.com/a"), "https://example.com/a");
-  assert.equal(safeLink("HTTP://example.com/a"), "HTTP://example.com/a");
-  assert.equal(safeLink("/posts/1"), "/posts/1");
-  assert.match(page(safeLink("https://example.com/a")), /href="https:\/\/example.com\/a"/);
+test("safeLink keeps ordinary http(s) and resolves relative links", () => {
+  assert.equal(safeLink("https://example.com/a", base), "https://example.com/a");
+  assert.equal(safeLink("HTTP://example.com/a", base), "http://example.com/a");
+  assert.equal(safeLink("/posts/1", base), "https://example.com/posts/1");
+  assert.match(page(safeLink("https://example.com/a", base)), /href="https:\/\/example.com\/a"/);
 });

@@ -11,13 +11,13 @@ import { readFile } from "fs/promises";
 import { FeedItem, JSONValue } from "./@types/bubo";
 import { safeLink } from "./safe-link.js";
 
-export const getLink = (obj: FeedItem): string => {
+export const getLink = (obj: FeedItem, base: string): string => {
   const link_values: string[] = ["link", "url", "guid", "home_page_url"];
   const keys: string[] = Object.keys(obj);
   const link_property: string | undefined = link_values.find(link_value =>
     keys.includes(link_value)
   );
-  return link_property ? safeLink(obj[link_property]) : "";
+  return link_property ? safeLink(obj[link_property], base) : "";
 };
 
 // fallback to URL for the title if not present
