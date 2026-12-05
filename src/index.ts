@@ -117,13 +117,13 @@ const processFeed =
 
         contents.feed = feed;
         contents.title = getTitle(contents);
-        contents.link = getLink(contents);
+        contents.link = getLink(contents, feed);
 
         // try to normalize date attribute naming
         contents?.items?.forEach(item => {
           item.timestamp = getTimestamp(item);
           item.title = getTitle(item);
-          item.link = getLink(item);
+          item.link = getLink(item, feed);
         });
 
         contentFromAllFeeds[group].push(contents as object);

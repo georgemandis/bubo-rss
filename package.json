@@ -9,6 +9,7 @@
     "dev": "tsc --watch",
     "clean": "rm -rf dist",
     "build": "tsc",
+    "test": "node --test test/safe-link.test.mjs",
     "bubo": "node dist/index.js",
     "build:bubo": "tsc && node dist/index.js"
   },
